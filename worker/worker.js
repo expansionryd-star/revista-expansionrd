@@ -20,6 +20,33 @@ const CSS = `<style id="rx-fix">
 const PILL = `<a class="edition-pill" id="edition-pill" href="/informes/" hidden><b>Revista</b><span></span></a>`;
 const SCRIPT = `<script>(function(){var a=document.getElementById("edition-pill");if(!a)return;fetch("/informes/ediciones.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(d){var e=d&&d.ediciones&&d.ediciones[0];if(!e)return;a.href=e.url;a.querySelector("span").textContent="Edición N.º "+e.numero+" · "+e.titulo;a.hidden=false}).catch(function(){})})();</script>`;
 
+
+// Calculadora de ROI de Pricing (dueño, 19-dic): ticket de 1,000,000 a 150,000,000 MXN y comisión hasta 12 %, con
+// captura manual. El simulador vive dentro de un texto de JavaScript del sitio (comillas escapadas), por eso se
+// reemplaza como texto exacto; si el sitio cambia y un texto ya no está, ese cambio simplemente no se aplica.
+const ROI_FIXES = [
+  [String.raw`<span id=\"ticket-val\" class=\"text-mint-400 font-bold\">$250,000 MXN</span>`,
+   String.raw`<span class=\"text-mint-400 font-bold\">$<input id=\"ticket-input\" inputmode=\"numeric\" value=\"1,000,000\" aria-label=\"Ticket promedio en pesos\" style=\"width:8.5em;background:transparent;border:0;border-bottom:1px solid rgba(104,220,179,.45);color:inherit;font:inherit;text-align:right;outline:none;padding:0 2px\" onchange=\"roiManual('ticket')\" onkeydown=\"if(event.key==='Enter')roiManual('ticket')\"> MXN</span><span id=\"ticket-val\" hidden></span>`],
+  [String.raw`min=\"80000\" max=\"1500000\" step=\"10000\" value=\"250000\" class=\"w-full\" oninput=\"updateROI()\"`,
+   String.raw`min=\"1000000\" max=\"150000000\" step=\"100000\" value=\"1000000\" class=\"w-full\" oninput=\"roiSlide('ticket')\"`],
+  [String.raw`<span id=\"comm-val\" class=\"text-mint-400 font-bold\">5.0%</span>`,
+   String.raw`<span class=\"text-mint-400 font-bold\"><input id=\"comm-input\" inputmode=\"decimal\" value=\"5.0\" aria-label=\"Comisión en porcentaje\" style=\"width:3.4em;background:transparent;border:0;border-bottom:1px solid rgba(104,220,179,.45);color:inherit;font:inherit;text-align:right;outline:none;padding:0 2px\" onchange=\"roiManual('comm')\" onkeydown=\"if(event.key==='Enter')roiManual('comm')\">%</span><span id=\"comm-val\" hidden></span>`],
+  [String.raw`min=\"2\" max=\"8\" step=\"0.5\" value=\"5\" class=\"w-full\" oninput=\"updateROI()\"`,
+   String.raw`min=\"0.5\" max=\"12\" step=\"0.1\" value=\"5\" class=\"w-full\" oninput=\"roiSlide('comm')\"`],
+  [String.raw`const ticket = Number(document.getElementById('ticket-slider').value);\n      const commPct = Number(document.getElementById('comm-slider').value);`,
+   String.raw`const ticket = roiState.ticket;\n      const commPct = roiState.comm;\n      roiShow();`],
+  [String.raw`// 4. Interactive ROI Calculator\n`,
+   String.raw`// 4. Interactive ROI Calculator\n    var roiState = {ticket: 1000000, comm: 5};\n    function roiClamp(k, v) { var s = document.getElementById(k + '-slider'); return Math.min(Number(s.max), Math.max(Number(s.min), v)); }\n    function roiSlide(k) { roiState[k] = Number(document.getElementById(k + '-slider').value); updateROI(); }\n    function roiManual(k) { var i = document.getElementById(k + '-input'); var v = Number(String(i.value).replace(/,/g, '').replace(/[^0-9.]/g, '')); if (!(v > 0)) { roiShow(); return; } v = roiClamp(k, v); roiState[k] = v; document.getElementById(k + '-slider').value = v; updateROI(); }\n    function roiShow() { var t = document.getElementById('ticket-input'), c = document.getElementById('comm-input'); if (t) t.value = Math.round(roiState.ticket).toLocaleString('en-US'); if (c) c.value = Number(roiState.comm).toFixed(1); }\n`],
+  [" USD</strong> en una sola venta.", " MXN</strong> en una sola venta."],
+  [String.raw`\n              $12,500 MXN\n`, String.raw`\n              $50,000 MXN\n`],
+  ["2.5x INVERSIÓN", "10.0x INVERSIÓN"],
+  ["+$7,501 MXN</strong>", "+$45,001 MXN</strong>"],
+];
+function fixText(html) {
+  for (const [from, to] of ROI_FIXES) if (html.includes(from)) html = html.split(from).join(to);
+  return html;
+}
+
 class Remove { element(e) { e.remove(); } }
 class Text { constructor(t) { this.t = t; } element(e) { e.setInnerContent(this.t); } }
 class Before { constructor(h) { this.h = h; } element(e) { e.before(this.h, { html: true }); } }
@@ -28,8 +55,9 @@ class Replace { constructor(h) { this.h = h; } element(e) { e.replace(this.h, { 
 class Append { constructor(h) { this.h = h; } element(e) { e.append(this.h, { html: true }); } }
 
 async function home(request) {
-  const res = await fetch(request);
-  if (!res.ok || !(res.headers.get("content-type") || "").includes("text/html")) return res;
+  const orig = await fetch(request);
+  if (!orig.ok || !(orig.headers.get("content-type") || "").includes("text/html")) return orig;
+  const res = new Response(fixText(await orig.text()), { status: orig.status, headers: orig.headers });
   const out = new HTMLRewriter()
     .on("head", new Append(CSS))
     // Repetidos: «Iniciar sesión» y «Crear cuenta» ya están en la portada.
