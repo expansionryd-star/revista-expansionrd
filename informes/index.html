@@ -141,6 +141,35 @@ tbody tr:hover td{background:rgba(13,106,77,.05)}
 .partners ul{grid-template-columns:1fr 1fr}.toc{grid-template-columns:minmax(0,1fr)}.ad .wrap{grid-template-columns:minmax(0,1fr)}.ad img{height:48px}
 .notes li{grid-template-columns:minmax(0,1fr)}.editorial .wrap{grid-template-columns:minmax(0,1fr)}.editorial figure{position:static;max-width:420px}.notes cite{grid-column:1}.mast p{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+.demand{position:relative;background:var(--night);color:var(--on-dark);overflow:hidden;padding:clamp(56px,7vw,96px) 0}
+.demand .wrap{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:center}
+.demand .wrap>div{position:relative;z-index:1}
+.demand h2{color:#f3faf6;font:700 clamp(1.9rem,3.6vw,2.9rem)/1.06 var(--display);letter-spacing:-.025em;margin:0 0 16px;text-wrap:balance}
+.demand .dek{color:var(--on-dark-mut);max-width:42ch;margin:0 0 28px}
+.demand ol{list-style:none;margin:0;padding:0;counter-reset:dm}
+.demand li{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:baseline;padding:12px 0;border-top:1px solid rgba(167,243,208,.14)}
+.demand li:last-child{border-bottom:1px solid rgba(167,243,208,.14)}
+.demand li b{font:600 1rem/1.3 var(--display);color:#eaf6f0}
+.demand li span{font-variant-numeric:tabular-nums lining-nums;color:var(--mint-2);font-size:.9375rem}
+.demand li small{grid-column:1/-1;color:var(--on-dark-mut);font-size:.8125rem;margin-top:-4px}
+.demand .note{margin:20px 0 0;color:var(--on-dark-mut);font-size:.8125rem;max-width:46ch}
+.dm-map{display:block;width:calc(100% + clamp(20px,4vw,48px));height:auto;max-height:900px;margin:-40px calc(-1 * clamp(20px,4vw,48px)) -40px 0;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%),linear-gradient(180deg,transparent 0,#000 12%,#000 86%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 22%),linear-gradient(180deg,transparent 0,#000 12%,#000 86%,transparent 100%);mask-composite:intersect}
+.dm-grid line{stroke:rgba(167,243,208,.07);stroke-width:1}
+.dm-grid text{fill:rgba(216,238,226,.42);font:500 10px/1 var(--body);letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.dm-land{fill:#0c1f17}
+.dm-island{fill:#0c1f17;stroke:rgba(104,220,179,.38);stroke-width:1}
+.dm-coast{fill:none;stroke:rgba(104,220,179,.55);stroke-width:1.1;stroke-linejoin:round}
+.dm-sea{fill:rgba(167,243,208,.26);font:italic 500 15px/1 var(--body);letter-spacing:.32em}
+.dm-geo{fill:rgba(216,238,226,.38);font:italic 500 12px/1 var(--body);letter-spacing:.08em}
+.dm-halo{fill:rgba(104,220,179,.16);stroke:rgba(104,220,179,.85);stroke-width:1}
+.dm-core{fill:#eafff6}
+.dm-name{fill:#f3faf6;font:700 14px/1 var(--display);letter-spacing:-.005em}
+.dm-val{fill:var(--mint-2);font:500 12px/1 var(--body);font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:no-preference){.dm-pt{animation:dm-in .9s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i) * 90ms)}@keyframes dm-in{from{opacity:0;transform:translateY(6px)}}}
+@media (max-width:900px){.demand .wrap{grid-template-columns:minmax(0,1fr)}.dm-map{max-height:none;width:100%;margin:8px 0 -24px;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 8%,#000 90%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 8%,#000 90%,transparent 100%)}.dm-name{font-size:19px}.dm-val{font-size:15px}.dm-geo{font-size:16px}.dm-sea{font-size:19px}.dm-grid text{font-size:14px}}
+@media print{.demand{background:#fff;color:#000}.dm-land,.dm-island{fill:#eef3f0}.dm-name{fill:#000}.dm-val{fill:#0d6a4d}}
+
 @media print{.ad,.toc{display:none}.cover,.network,.colophon{background:#fff;color:#000}.cover h1,.network h2,.counts b{color:#000}}
 
 .list{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
@@ -150,5 +179,5 @@ tbody tr:hover td{background:rgba(13,106,77,.05)}
 </style></head>
 <body><header class="cover"><div class="wrap"><div class="mast"><a href="https://expansionrd.com/" aria-label="EXPANSION + R&amp;D, inicio"><img src="assets/logos/expansion-rd.png" alt="EXPANSION + R&amp;D · Operaciones inmobiliarias" width="226" height="34"></a><p><b>Informes de mercado</b>Cancún y la Riviera Maya</p></div>
 <h1>El mercado inmobiliario, cada semana</h1><p class="dek">Apertura de semana cada lunes, cierre cada viernes e informe mensual el primer martes de cada mes: demanda, oferta, precios, vivienda, economía y turismo de la región.</p></div></header>
-<main><section class="article" aria-label="Ediciones"><div class="wrap" style="display:block"><ul class="list"><li><p>La primera edición sale en cuanto el dueño la aprueba. Aquí quedan la edición actual y todas las anteriores.</p></li></ul></div></section></main>
+<main><section class="article" aria-label="Ediciones"><div class="wrap" style="display:block"><ul class="list"><li><a href="https://expansionrd.com/informes/edicion-1-viernes-2026-12-19-cancun-y-la-riviera-maya/"><span class="k">N.º 1 · Edición del viernes · Cierre de semana</span><b>Cancún y la Riviera Maya</b><span class="d">14 al 18 de diciembre de 2026 · 19 dic 2026</span></a></li></ul></div></section></main>
 <footer class="colophon"><div class="wrap"><div><p>© 2026 VIRGIN.IA · EXPANSION + R&amp;D</p></div><div><p><a href="https://expansionrd.com/">expansionrd.com</a></p></div></div></footer></body></html>
