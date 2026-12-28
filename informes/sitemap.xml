@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://expansionrd.com/informes/</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://expansionrd.com/informes/edicion-1-viernes-2026-12-19-cancun-y-la-riviera-maya/</loc><lastmod>2026-12-23</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://expansionrd.com/informes/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://expansionrd.com/informes/edicion-2-domingo-2026-12-27-cierre-de-semana-mercado-inmobiliario-de-cancun-y-la-riviera-maya-21-al-27/</loc><lastmod>2026-12-27</lastmod><xhtml:link rel="alternate" hreflang="es" href="https://expansionrd.com/informes/edicion-2-domingo-2026-12-27-cierre-de-semana-mercado-inmobiliario-de-cancun-y-la-riviera-maya-21-al-27/"/><xhtml:link rel="alternate" hreflang="en" href="https://expansionrd.com/informes/edicion-2-domingo-2026-12-27-cierre-de-semana-mercado-inmobiliario-de-cancun-y-la-riviera-maya-21-al-27/en/"/></url>
+  <url><loc>https://expansionrd.com/informes/edicion-2-domingo-2026-12-27-cierre-de-semana-mercado-inmobiliario-de-cancun-y-la-riviera-maya-21-al-27/en/</loc><lastmod>2026-12-27</lastmod><xhtml:link rel="alternate" hreflang="es" href="https://expansionrd.com/informes/edicion-2-domingo-2026-12-27-cierre-de-semana-mercado-inmobiliario-de-cancun-y-la-riviera-maya-21-al-27/"/><xhtml:link rel="alternate" hreflang="en" href="https://expansionrd.com/informes/edicion-2-domingo-2026-12-27-cierre-de-semana-mercado-inmobiliario-de-cancun-y-la-riviera-maya-21-al-27/en/"/></url>
+  <url><loc>https://expansionrd.com/informes/edicion-1-viernes-2026-12-19-cancun-y-la-riviera-maya/</loc><lastmod>2026-12-18</lastmod></url>
 </urlset>
