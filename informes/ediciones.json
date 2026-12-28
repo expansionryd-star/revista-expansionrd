@@ -1,7 +1,17 @@
 {
- "actualizado": "2026-12-19T10:32:40.648Z",
+ "actualizado": "2026-12-28T02:42:30.107Z",
  "indice": "https://expansionrd.com/informes/",
  "ediciones": [
+  {
+   "numero": 2,
+   "tipo": "domingo",
+   "edicion": "Edición del domingo · Cierre de semana",
+   "titulo": "Cierre de semana · Mercado inmobiliario de Cancún y la Riviera Maya · 21 al 27 de diciembre de 2026",
+   "periodo": "21 al 25 de diciembre de 2026",
+   "fecha": "2026-12-27T23:00:00.000Z",
+   "url": "https://expansionrd.com/informes/edicion-2-domingo-2026-12-27-cierre-de-semana-mercado-inmobiliario-de-cancun-y-la-riviera-maya-21-al-27/",
+   "clave": "semanal-cierre-2026-12-27"
+  },
   {
    "numero": 1,
    "tipo": "viernes",
